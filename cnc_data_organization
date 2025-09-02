@@ -1,0 +1,34 @@
+"""sub-uci04 data organization""" 
+
+pip install scipy pandas 
+import scipy.io 
+import pandas as pd 
+
+
+def open_file(file): 
+    mat_data = scipy.io.loadmat(file)
+    return mat_data 
+
+def extract_data(mat): 
+    export_data = mat_data[mat] 
+    df = pd.DataFrame(export_data)
+    return df 
+
+def save_data(csv): 
+    df.to_csv(csv, index=False)
+
+"""_____________________________________""" 
+
+if __name__ == '__main__': 
+    mat_data = open_file("C:\Users\Owner\OneDrive\Desktop\CNC_LAB_DATA\data_organization\twcf_cue_tex_det_fmri_UCI_sub-uci04_main_expt_20250701_134915.mat")
+    df = extract_data(mat_data)
+    save_data(df)
+
+
+    
+
+
+
+
+
+
